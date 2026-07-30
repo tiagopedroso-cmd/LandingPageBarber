@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InovaLogix — Sua Vitrine Digital Exclusiva para Barbearia</title>
+  <meta name="description" content="A InovaLogix cria landing pages exclusivas para barbearias. Sua página com sua identidade, seu estilo, direto para o seu WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="imagem aba.png">
+  <style>
+    /* ── TOKENS ────────────────────────────────────────────────── */
+    :root {
+      --brown-900:#2c2521; --brown-800:#3a322d; --brown-700:#49403c; --brown-600:#5c524c;
+      --cream-100:#faf6ec; --cream-200:#f2e9d6; --cream-300:#ebe1cc; --cream-400:#ddd0b2;
+      --orange-500:#faaa5c; --orange-600:#f0954a; --orange-700:#d97f38;
+      --white:#ffffff; --black:#1a1512; --gray-400:#a89e93; --gray-500:#8a8175;
+
+      --color-bg-page:var(--cream-100);
+      --color-bg-section-alt:var(--cream-300);
+      --color-bg-dark:var(--brown-700);
+      --color-bg-darkest:var(--brown-900);
+      --color-bg-accent:var(--orange-500);
+      --color-accent:var(--orange-600);
+      --color-accent-hover:var(--orange-700);
+
+      --color-text-heading:var(--brown-900);
+      --color-text-body:var(--brown-700);
+      --color-text-body-inverse:var(--cream-200);
+      --color-text-muted:var(--gray-500);
+      --color-text-muted-inverse:var(--gray-400);
+
+      --color-border:rgba(44,37,33,.10);
+      --color-border-inverse:rgba(255,255,255,.14);
+
+      --font-display:'Anton',Impact,'Arial Narrow Bold',sans-serif;
+      --font-body:'Poppins','Segoe UI',sans-serif;
+
+      --text-display-xl:56px; --text-display-lg:40px; --text-display-md:30px;
+      --text-display-sm:22px; --text-body-lg:16px; --text-body-md:14px;
+      --text-body-sm:12px; --text-eyebrow:11px;
+
+      --lh-tight:1.05; --lh-heading:1.15; --lh-body:1.6;
+      --ls-display:0.5px; --ls-eyebrow:1.5px;
+      --weight-regular:400; --weight-medium:500; --weight-semibold:600;
+
+      --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+      --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px;
+      --space-16:64px; --space-20:80px; --space-24:96px;
+
+      --container-max:1200px; --container-pad:24px;
+
+      --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-pill:999px;
+      --shadow-card:0 12px 30px rgba(44,37,33,.08);
+      --shadow-button:0 8px 20px rgba(240,149,74,.35);
+      --ease-standard:cubic-bezier(.4,0,.2,1);
+      --duration-fast:150ms; --duration-base:220ms;
+    }
+
+    /* ── RESET ─────────────────────────────────────────────────── */
+    *,*::before,*::after{box-sizing:border-box;}
+    body{margin:0;background:var(--color-bg-page);font-family:var(--font-body);
+      color:var(--color-text-body);-webkit-font-smoothing:antialiased;}
+    a{text-decoration:none;}
+    ul{margin:0;padding-left:20px;}
+    li{margin-bottom:6px;}
+    p{margin:0;}
+    h1,h2,h3{margin:0;}
+
+    /* ── LAYOUT ────────────────────────────────────────────────── */
+    .wrap{max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad);}
+    .section{padding:var(--space-20) 0;}
+
+    /* ── TYPOGRAPHY ────────────────────────────────────────────── */
+    .eyebrow{
+      display:block;
+      font-family:var(--font-body);font-weight:var(--weight-semibold);
+      font-size:var(--text-eyebrow);letter-spacing:var(--ls-eyebrow);
+      text-transform:uppercase;color:var(--color-accent-hover);
+    }
+    .h2{
+      font-family:var(--font-display);font-size:var(--text-display-lg);
+      line-height:var(--lh-heading);letter-spacing:var(--ls-display);
+      color:var(--color-text-heading);text-transform:uppercase;margin-top:8px;
+    }
+    .body-lg{
+      font-family:var(--font-body);font-size:var(--text-body-lg);
+      line-height:var(--lh-body);color:var(--color-text-body);
+    }
+
+    /* ── NAV ───────────────────────────────────────────────────── */
+    .nav{background:var(--color-bg-dark);position:sticky;top:0;z-index:20;}
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px var(--container-pad);max-width:var(--container-max);margin:0 auto;
+    }
+    .nav-brand{
+      font-family:var(--font-display);font-size:var(--text-display-sm);
+      letter-spacing:var(--ls-display);color:var(--white);
+    }
+    .nav-links{
+      display:flex;gap:var(--space-2);background:rgba(255,255,255,.08);
+      border-radius:var(--radius-pill);padding:6px;
+    }
+    .nav-link{
+      font-family:var(--font-body);font-size:var(--text-body-sm);
+      font-weight:var(--weight-medium);color:var(--white);
+      padding:8px 16px;border-radius:var(--radius-pill);
+      transition:background var(--duration-fast) var(--ease-standard);
+    }
+    .nav-link:hover,.nav-link.active{background:var(--white);color:var(--brown-900);}
+    .nav-cta{
+      font-family:var(--font-body);font-weight:var(--weight-semibold);
+      font-size:var(--text-body-sm);color:var(--brown-900);background:var(--white);
+      padding:10px 20px;border-radius:var(--radius-pill);
+      transition:background var(--duration-fast) var(--ease-standard);
+    }
+    .nav-cta:hover{background:var(--cream-100);}
+    .nav-hamburger{
+      display:none;flex-direction:column;gap:5px;cursor:pointer;
+      background:none;border:none;padding:4px;
+    }
+    .nav-hamburger span{display:block;width:22px;height:2px;background:var(--white);
+      border-radius:2px;transition:all var(--duration-fast);}
+    .nav-mobile{
+      display:none;flex-direction:column;background:var(--brown-800);
+      padding:var(--space-4) var(--container-pad);gap:var(--space-2);
+    }
+    .nav-mobile.open{display:flex;}
+    .nav-mobile a{
+      font-family:var(--font-body);font-size:var(--text-body-md);
+      font-weight:var(--weight-medium);color:var(--white);
+      padding:var(--space-3) 0;border-bottom:1px solid var(--color-border-inverse);
+    }
+    .nav-mobile a:last-child{border-bottom:none;}
+
+    /* ── BUTTONS ───────────────────────────────────────────────── */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      font-family:var(--font-body);font-weight:var(--weight-semibold);
+      font-size:var(--text-body-md);border:none;border-radius:var(--radius-pill);
+      padding:14px 26px;cursor:pointer;
+      transition:background var(--duration-fast) var(--ease-standard),
+                 transform var(--duration-fast) var(--ease-standard),
+                 box-shadow var(--duration-fast) var(--ease-standard);
+    }
+    .btn-primary{background:var(--color-accent);color:var(--brown-900);box-shadow:var(--shadow-button);}
+    .btn-primary:hover{background:var(--color-accent-hover);color:var(--brown-900);transform:translateY(-1px);}
+    .btn-ghost-inv{background:transparent;color:var(--white);border:1px solid var(--color-border-inverse);}
+    .btn-ghost-inv:hover{background:rgba(255,255,255,.08);color:var(--white);}
+    .btn-full{width:100%;}
+    .btn-arrow{
+      display:inline-flex;width:22px;height:22px;border-radius:50%;
+      align-items:center;justify-content:center;flex-shrink:0;font-size:13px;
+    }
+    .btn-primary .btn-arrow{background:rgba(44,37,33,.15);}
+    .btn-ghost-inv .btn-arrow{background:rgba(255,255,255,.15);}
+
+    /* ── INPUTS ────────────────────────────────────────────────── */
+    .input{
+      width:100%;box-sizing:border-box;
+      font-family:var(--font-body);font-size:var(--text-body-md);
+      color:var(--color-text-heading);background:var(--white);
+      border:1px solid var(--color-border);border-radius:var(--radius-md);
+      padding:13px 16px;outline:none;
+      transition:border-color var(--duration-fast) var(--ease-standard);
+      appearance:none;-webkit-appearance:none;
+    }
+    .input:focus{border-color:var(--color-accent);}
+    select.input{
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a8175' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;
+    }
+
+    /* ── CARDS ─────────────────────────────────────────────────── */
+    .card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);}
+
+    /* ── IMAGE PLACEHOLDER ─────────────────────────────────────── */
+    .img-slot{
+      background:linear-gradient(135deg,var(--cream-300) 0%,var(--cream-400) 100%);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:8px;text-align:center;padding:var(--space-6);
+    }
+    .img-slot svg{opacity:.35;}
+    .img-slot span{font-family:var(--font-body);font-size:var(--text-body-sm);
+      color:var(--gray-500);line-height:1.5;}
+    .img-slot-dark{background:linear-gradient(135deg,var(--brown-800) 0%,var(--brown-700) 100%);}
+    .img-slot-dark span{color:var(--gray-400);}
+    .img-slot-dark svg{opacity:.25;stroke:var(--gray-400);}
+
+    /* ── STEP NUMBER ───────────────────────────────────────────── */
+    .step-n{
+      width:44px;height:44px;border-radius:var(--radius-md);
+      background:var(--color-bg-dark);display:flex;align-items:center;
+      justify-content:center;font-family:var(--font-display);
+      color:var(--orange-500);font-size:20px;flex-shrink:0;
+    }
+
+    /* ── FAQ ───────────────────────────────────────────────────── */
+    .faq-q{font-family:var(--font-body);font-weight:var(--weight-semibold);
+      color:var(--color-text-heading);}
+    .faq-a{font-family:var(--font-body);color:var(--color-text-body);
+      line-height:var(--lh-body);margin-top:var(--space-2);}
+
+    /* ── GRID RESPONSIVE ───────────────────────────────────────── */
+    @media(max-width:860px){
+      .cols2{grid-template-columns:1fr !important;}
+      .cols3{grid-template-columns:1fr 1fr !important;}
+      .cols4{grid-template-columns:1fr 1fr !important;}
+      .h2{font-size:var(--text-display-md) !important;}
+      .hero-h1{font-size:34px !important;}
+      .section{padding:var(--space-16) 0;}
+      .nav-links{display:none;}
+      .nav-hamburger{display:flex;}
+      .nav-cta{display:none;}
+    }
+    @media(max-width:600px){
+      .cols2,.cols3,.cols4{grid-template-columns:1fr !important;}
+      .hero-h1{font-size:26px !important;}
+      .price-big{font-size:40px !important;}
+      .hero-btns{flex-direction:column;align-items:stretch;}
+      .hero-btns .btn{width:100%;justify-content:center;}
+      .section{padding:var(--space-10) 0;}
+      .hero-section{padding-top:var(--space-12) !important;padding-bottom:var(--space-12);min-height:auto !important;}
+      .h2{font-size:var(--text-display-sm) !important;}
+      .wrap{padding-left:var(--space-5) !important;padding-right:var(--space-5) !important;}
+      .eyebrow[style*="text-display-sm"]{font-size:16px !important;}
+    }
+    @media(max-width:400px){
+      .hero-h1{font-size:22px !important;}
+      .price-big{font-size:34px !important;}
+      .h2{font-size:18px !important;}
+      .wrap{padding-left:var(--space-4) !important;padding-right:var(--space-4) !important;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="https://inovalogix.com.br/criacao-de-sites/" target="_blank" rel="noopener">
+      <img src="inovalogix-logo.png" alt="InovaLogix" style="height:36px;display:block;">
+    </a>
+
+    <div class="nav-links">
+      <a href="#como-funciona" class="nav-link">Como funciona</a>
+      <a href="#portfolio"     class="nav-link">Exemplos</a>
+      <a href="#planos"        class="nav-link">Planos</a>
+      <a href="#faq"           class="nav-link">FAQ</a>
+    </div>
+
+    <a href="https://wa.me/5511960764543?text=Ol%C3%A1!+Quero+minha+landing+page+exclusiva+de+barbearia."
+       target="_blank" rel="noopener" class="nav-cta">Falar no WhatsApp</a>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#portfolio">Exemplos</a>
+    <a href="#planos">Planos</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://wa.me/5511960764543?text=Ol%C3%A1!+Quero+minha+landing+page+exclusiva+de+barbearia."
+       target="_blank" rel="noopener"
+       style="color:var(--orange-500);font-weight:var(--weight-semibold);">
+      Falar no WhatsApp →
+    </a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════ -->
+<section class="section hero-section" style="background:var(--color-bg-dark);padding-top:var(--space-16);position:relative;overflow:hidden;min-height:560px;">
+  <video autoplay muted loop playsinline preload="none"
+         style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;">
+    <source src="HERO.mp4" type="video/mp4">
+  </video>
+  <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(160deg,rgba(20,14,10,.82) 0%,rgba(44,37,33,.72) 100%);z-index:1;"></div>
+  <div class="wrap" style="position:relative;z-index:2;">
+    <div style="max-width:720px;">
+      <div>
+        <span class="eyebrow" style="color:var(--orange-500);">Landing page para barbearia</span>
+        <h1 class="hero-h1" style="font-family:var(--font-display);font-size:var(--text-display-xl);
+            line-height:var(--lh-tight);letter-spacing:var(--ls-display);color:var(--white);
+            text-transform:uppercase;margin-top:12px;">
+          Sua barbearia não é<br>igual às outras.<br>
+          <span style="color:var(--orange-500);">Sua página também<br>não deveria ser.</span>
+        </h1>
+        <p class="body-lg" style="color:var(--color-text-body-inverse);margin-top:var(--space-6);max-width:520px;">
+          Apps de agendamento colocam você lado a lado com o concorrente, no mesmo layout, na mesma lista.
+          A InovaLogix cria a vitrine digital exclusiva da sua barbearia — o cartão postal do seu trabalho.
+        </p>
+        <div class="hero-btns" style="display:flex;gap:var(--space-4);margin-top:var(--space-8);flex-wrap:wrap;">
+          <a href="https://wa.me/5511960764543?text=Ol%C3%A1!+Quero+minha+landing+page+exclusiva+de+barbearia."
+             target="_blank" rel="noopener" class="btn btn-primary">
+            Falar no WhatsApp
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="#portfolio" class="btn btn-ghost-inv">Ver exemplos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMPARAÇÃO ════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--color-bg-page);">
+  <div class="wrap">
+    <div style="text-align:center;max-width:640px;margin:0 auto;">
+      <span class="eyebrow">O problema com os apps de agendamento</span>
+      <h2 class="h2">Todo mundo no mesmo balcão</h2>
+      <p class="body-lg" style="margin-top:var(--space-4);">
+        Não faz sentido sua barbearia ser igual à da esquina na rua — também não faz sentido
+        virarem iguais na hora de agendar online.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);margin-top:var(--space-12);"
+         class="cols2">
+      <!-- Genérico -->
+      <div class="card" style="padding:var(--space-8);">
+        <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);
+              font-size:var(--text-body-sm);letter-spacing:1px;text-transform:uppercase;
+              color:var(--gray-500);">App de agendamento genérico</span>
+        <div style="border-radius:var(--radius-md);overflow:hidden;margin-top:var(--space-4);aspect-ratio:16/10;">
+          <img src="apps tradicionais.png" alt="App de agendamento genérico" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <ul style="font-family:var(--font-body);color:var(--color-text-body);
+            line-height:var(--lh-body);margin-top:var(--space-5);">
+          <li>Mesmo layout para todas as barbearias</li>
+          <li>Você aparece ao lado do concorrente</li>
+          <li>Ninguém lembra do nome da sua marca</li>
+          <li>Zero identidade visual própria</li>
+        </ul>
+      </div>
+
+      <!-- InovaLogix -->
+      <div style="background:var(--brown-900);border-radius:var(--radius-lg);
+           padding:var(--space-8);box-shadow:var(--shadow-card);">
+        <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);
+              font-size:var(--text-body-sm);letter-spacing:1px;text-transform:uppercase;
+              color:var(--orange-500);">Sua vitrine InovaLogix</span>
+        <div style="border-radius:var(--radius-md);overflow:hidden;margin-top:var(--space-4);aspect-ratio:16/10;">
+          <img src="Sua vitrine InovaLogix.png" alt="Vitrine InovaLogix" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;">
+        </div>
+        <ul style="font-family:var(--font-body);color:var(--cream-200);
+            line-height:var(--lh-body);margin-top:var(--space-5);">
+          <li>Página exclusiva, com a cara da sua marca</li>
+          <li>Você é a única barbearia mostrada ali</li>
+          <li>Fotos, cortes e história contam sua excelência</li>
+          <li>Cliente lembra de você, não de um app</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMO FUNCIONA ══════════════════════════════════════════════ -->
+<section id="como-funciona" class="section" style="background:var(--color-bg-section-alt);">
+  <div class="wrap">
+    <div style="text-align:center;max-width:600px;margin:0 auto;">
+      <span class="eyebrow">Como funciona</span>
+      <h2 class="h2">Do zero ao ar em poucos dias</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-6);margin-top:var(--space-12);"
+         class="cols4">
+      <div class="card" style="padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);">
+        <div class="step-n">01</div>
+        <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-text-heading);">Conversa rápida</span>
+        <span style="font-family:var(--font-body);font-size:var(--text-body-md);color:var(--color-text-body);line-height:var(--lh-body);">
+          Você nos conta a história e o estilo da sua barbearia no WhatsApp.
+        </span>
+      </div>
+      <div class="card" style="padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);">
+        <div class="step-n">02</div>
+        <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-text-heading);">Design exclusivo</span>
+        <span style="font-family:var(--font-body);font-size:var(--text-body-md);color:var(--color-text-body);line-height:var(--lh-body);">
+          Criamos a página com suas fotos, cores e identidade — nada de template genérico.
+        </span>
+      </div>
+      <div class="card" style="padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);">
+        <div class="step-n">03</div>
+        <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-text-heading);">Ajustes</span>
+        <span style="font-family:var(--font-body);font-size:var(--text-body-md);color:var(--color-text-body);line-height:var(--lh-body);">
+          Você revisa e pede os ajustes que quiser antes de publicar.
+        </span>
+      </div>
+      <div class="card" style="padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);">
+        <div class="step-n">04</div>
+        <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-text-heading);">No ar</span>
+        <span style="font-family:var(--font-body);font-size:var(--text-body-md);color:var(--color-text-body);line-height:var(--lh-body);">
+          Página publicada e pronta para receber clientes e agendamentos.
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PORTFÓLIO ══════════════════════════════════════════════════ -->
+<section id="portfolio" class="section" style="background:var(--color-bg-page);">
+  <div class="wrap">
+    <div style="text-align:center;max-width:600px;margin:0 auto;">
+      <span class="eyebrow">Portfólio</span>
+      <h2 class="h2">Vitrines já entregues</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-top:var(--space-12);"
+         class="cols3">
+      <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);">
+        <img src="EXEMPLO NOVA ERA.png" alt="Barbearia Nova Era" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;">
+        <div style="background:var(--white);padding:var(--space-5);">
+          <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-text-heading);">
+            Barbearia Nova Era
+          </span>
+        </div>
+      </div>
+
+      <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);">
+        <img src="EXEMPLO ALFA.png" alt="Barbearia Alfa" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;">
+        <div style="background:var(--white);padding:var(--space-5);">
+          <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-text-heading);">
+            Barbearia Alfa
+          </span>
+        </div>
+      </div>
+
+      <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);">
+        <img src="EXEMPLO DOM BARBER.png" alt="Barbearia Vintage" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;">
+        <div style="background:var(--white);padding:var(--space-5);">
+          <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-text-heading);">
+            Barbearia Vintage
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLANOS ════════════════════════════════════════════════════ -->
+<section id="planos" class="section" style="background:var(--brown-900);">
+  <div class="wrap">
+    <div style="text-align:center;max-width:600px;margin:0 auto;">
+      <span class="eyebrow" style="color:var(--orange-500);font-size:var(--text-display-sm);letter-spacing:var(--ls-eyebrow);">Investimento</span>
+      <p style="font-family:var(--font-body);font-size:var(--text-body-lg);color:var(--cream-200);margin-top:var(--space-3);">Não é só agendamento. É uma questão de posicionamento!</p>
+    </div>
+
+    <div style="max-width:420px;margin:var(--space-12) auto 0;background:var(--white);
+         border-radius:var(--radius-lg);padding:var(--space-10);box-shadow:var(--shadow-card);text-align:center;">
+      <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);letter-spacing:1px;
+            text-transform:uppercase;font-size:var(--text-body-sm);color:var(--gray-500);">
+        Landing page completa
+      </span>
+      <div style="margin-top:var(--space-4);">
+        <span class="price-big" style="font-family:var(--font-display);font-size:60px;color:var(--brown-900);">
+          10x R$54
+        </span>
+      </div>
+      <span style="font-family:var(--font-body);color:var(--color-text-body);">
+        sem juros — ou R$&nbsp;540,00 à vista
+      </span>
+      <p style="font-family:var(--font-body);font-size:var(--text-body-sm);color:var(--color-accent-hover);
+          font-weight:var(--weight-semibold);margin-top:var(--space-2);">
+        Parcela mais barata que a mensalidade de apps tradicionais
+      </p>
+      <ul style="text-align:left;font-family:var(--font-body);color:var(--color-text-body);
+          line-height:var(--lh-body);margin-top:var(--space-6);">
+        <li>Página exclusiva da sua barbearia</li>
+        <li>Design com fotos e identidade próprias</li>
+        <li>Agendamento direto na página</li>
+        <li>Botão direto para WhatsApp</li>
+        <li>Otimizada para celular</li>
+      </ul>
+      <div style="margin-top:var(--space-6);">
+        <a href="https://wa.me/5511960764543?text=Ol%C3%A1!+Quero+minha+landing+page+exclusiva+de+barbearia."
+           target="_blank" rel="noopener" class="btn btn-primary btn-full">
+          Quero minha vitrine
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:var(--space-10);margin-top:var(--space-10);flex-wrap:wrap;">
+      <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--orange-500);">
+        ✓ Sem mensalidades infinitas
+      </span>
+      <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--orange-500);">
+        ✓ Sem taxas surpresas
+      </span>
+      <span style="font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--orange-500);">
+        ✓ Sem descontos em seus recebimentos
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══════════════════════════════════════════════════════ -->
+<section id="faq" class="section" style="background:var(--color-bg-section-alt);">
+  <div class="wrap" style="max-width:760px;">
+    <div style="text-align:center;">
+      <span class="eyebrow">Dúvidas</span>
+      <h2 class="h2">Perguntas frequentes</h2>
+    </div>
+
+    <div style="margin-top:var(--space-10);display:flex;flex-direction:column;gap:var(--space-4);">
+      <div class="card" style="padding:var(--space-6);">
+        <p class="faq-q">Preciso saber mexer em site?</p>
+        <p class="faq-a">Não. Você só participa da conversa inicial — a InovaLogix cuida de todo o resto.</p>
+      </div>
+      <div class="card" style="padding:var(--space-6);">
+        <p class="faq-q">A página substitui o agendamento?</p>
+        <p class="faq-a">Não é o foco. A página é a vitrine que mostra a excelência do seu trabalho
+          e leva o cliente direto ao seu WhatsApp.</p>
+      </div>
+      <div class="card" style="padding:var(--space-6);">
+        <p class="faq-q">Quanto tempo até ficar pronta?</p>
+        <p class="faq-a">Poucos dias após a conversa inicial e o envio das fotos.</p>
+      </div>
+      <div class="card" style="padding:var(--space-6);">
+        <p class="faq-q">Posso pedir alterações depois?</p>
+        <p class="faq-a">Sim, ajustes de conteúdo e fotos podem ser combinados diretamente pelo WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ══════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--brown-900);text-align:center;">
+  <div class="wrap" style="max-width:640px;">
+    <h2 class="h2" style="color:var(--white);letter-spacing:3px;">Não é só agendamento.<br>É uma questão de posicionamento!</h2>
+    <p class="body-lg" style="color:var(--color-text-body-inverse);margin-top:var(--space-4);">
+      10x de R$54 sem juros. Fale agora e receba sua página exclusiva.
+    </p>
+    <div style="margin-top:var(--space-8);display:flex;justify-content:center;">
+      <a href="https://wa.me/5511960764543?text=Ol%C3%A1!+Quero+minha+landing+page+exclusiva+de+barbearia."
+         target="_blank" rel="noopener" class="btn btn-primary">
+        Falar no WhatsApp agora
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+
+    <div style="margin-top:var(--space-16);padding-top:var(--space-8);
+         border-top:1px solid var(--color-border-inverse);font-family:var(--font-body);
+         color:var(--color-text-muted-inverse);font-size:var(--text-body-sm);">
+      <a href="https://inovalogix.com.br/criacao-de-sites/" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:var(--space-3);">
+        <img src="inovalogix-logo.png" alt="InovaLogix" style="height:28px;display:block;opacity:.75;">
+      </a><br>
+      InovaLogix — (11) 96076-4543 · Landing pages para barbearias
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCRIPTS ════════════════════════════════════════════════════ -->
+<script>
+  // ── Hamburger menu ────────────────────────────────────────────
+  const hamburger  = document.getElementById('hamburger');
+  const navMobile  = document.getElementById('nav-mobile');
+  hamburger.addEventListener('click', () => {
+    navMobile.classList.toggle('open');
+  });
+  navMobile.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navMobile.classList.remove('open'));
+  });
+
+  // ── Booking WA link ───────────────────────────────────────────
+  const WA = '5511960764543';
+
+  function updateBookingLink() {
+    const name    = document.getElementById('book-name').value;
+    const service = document.getElementById('book-service').value;
+    const date    = document.getElementById('book-date').value;
+    const time    = document.getElementById('book-time').value;
+
+    const msg = encodeURIComponent(
+      `Olá! Quero agendar um horário.\nNome: ${name || '-'}\nServiço: ${service}\nData: ${date || '-'}\nHorário: ${time || '-'}`
+    );
+    document.getElementById('book-btn').href = `https://wa.me/${WA}?text=${msg}`;
+  }
+
+  ['book-name', 'book-service', 'book-date', 'book-time'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('change', updateBookingLink);
+    el.addEventListener('input',  updateBookingLink);
+  });
+  updateBookingLink();
+
+  // ── Navbar active on scroll ───────────────────────────────────
+  const sections = ['como-funciona', 'portfolio', 'planos', 'faq'];
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
